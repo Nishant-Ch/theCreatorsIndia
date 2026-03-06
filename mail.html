@@ -1,0 +1,1756 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>theCreatorsIndia — We Make It All</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Syne:wght@600;700;800&family=Barlow:wght@300;400;500;600&family=Share+Tech+Mono&display=swap" rel="stylesheet"/>
+<style>
+/* ═══════════════════════════════════════════
+   ROOT & RESET
+═══════════════════════════════════════════ */
+:root {
+  --bg: #020408;
+  --bg2: #040c14;
+  --cyan: #00f5ff;
+  --cyan-dim: rgba(0,245,255,0.12);
+  --orange: #ff6d00;
+  --orange-dim: rgba(255,109,0,0.12);
+  --white: #e8f4f8;
+  --muted: rgba(232,244,248,0.45);
+  --border: rgba(0,245,255,0.15);
+  --border-hot: rgba(0,245,255,0.5);
+  --font-display: 'Orbitron', sans-serif;
+  --font-heading: 'Syne', sans-serif;
+  --font-body: 'Barlow', sans-serif;
+  --font-mono: 'Share Tech Mono', monospace;
+  --glow-cyan: 0 0 20px rgba(0,245,255,0.6), 0 0 60px rgba(0,245,255,0.2);
+  --glow-orange: 0 0 20px rgba(255,109,0,0.6), 0 0 60px rgba(255,109,0,0.2);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{
+  font-family:var(--font-body);
+  background:var(--bg);
+  color:var(--white);
+  overflow-x:hidden;
+  cursor:none;
+  font-size:16px;
+  line-height:1.65;
+  font-weight:400;
+  -webkit-font-smoothing:antialiased;
+}
+
+/* ═══════════════════════════════════════════
+   CURSOR
+═══════════════════════════════════════════ */
+#cur{
+  position:fixed;width:10px;height:10px;
+  background:var(--cyan);border-radius:50%;
+  pointer-events:none;z-index:9999;
+  transition:transform .1s;
+  mix-blend-mode:screen;
+}
+#cur-ring{
+  position:fixed;width:32px;height:32px;
+  border:1px solid var(--cyan);border-radius:50%;
+  pointer-events:none;z-index:9998;
+  transition:width .3s,height .3s,border-color .3s,opacity .3s;
+  opacity:.5;
+}
+#cur-ring.hov{width:54px;height:54px;border-color:var(--orange);opacity:.8;}
+
+/* ═══════════════════════════════════════════
+   CANVAS BG
+═══════════════════════════════════════════ */
+#bg-canvas{
+  position:fixed;top:0;left:0;
+  width:100%;height:100%;
+  z-index:0;pointer-events:none;
+}
+
+/* ═══════════════════════════════════════════
+   SCANLINES
+═══════════════════════════════════════════ */
+body::after{
+  content:'';
+  position:fixed;inset:0;
+  background:repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0,245,255,0.015) 2px,
+    rgba(0,245,255,0.015) 4px
+  );
+  pointer-events:none;z-index:50;
+}
+
+/* ═══════════════════════════════════════════
+   NAV
+═══════════════════════════════════════════ */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:500;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:1.2rem 4rem;
+  border-bottom:1px solid var(--border);
+  background:rgba(2,4,8,0.85);
+  backdrop-filter:blur(16px);
+}
+.nav-logo{
+  font-family:var(--font-display);
+  font-size:1.1rem;font-weight:700;
+  letter-spacing:2px;color:var(--white);
+  text-decoration:none;
+  position:relative;
+}
+.nav-logo .tci{color:var(--cyan);}
+.nav-logo::after{
+  content:'';position:absolute;
+  bottom:-4px;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,var(--cyan),transparent);
+}
+.nav-links{display:flex;gap:2.5rem;list-style:none;}
+.nav-links a{
+  font-family:var(--font-mono);font-size:.68rem;
+  letter-spacing:2px;text-transform:uppercase;
+  color:var(--muted);text-decoration:none;
+  transition:color .2s;position:relative;
+}
+.nav-links a::after{
+  content:'';position:absolute;bottom:-4px;left:0;
+  width:0;height:1px;background:var(--cyan);
+  transition:width .3s;
+}
+.nav-links a:hover{color:var(--cyan);}
+.nav-links a:hover::after{width:100%;}
+.nav-btn{
+  font-family:var(--font-mono);font-size:.65rem;
+  letter-spacing:2px;text-transform:uppercase;
+  border:1px solid var(--cyan);color:var(--cyan);
+  padding:.55rem 1.4rem;text-decoration:none;
+  transition:all .3s;clip-path:polygon(8px 0%,100% 0%,calc(100% - 8px) 100%,0% 100%);
+  background:transparent;
+}
+.nav-btn:hover{background:var(--cyan);color:var(--bg);}
+.ham{display:none;flex-direction:column;gap:5px;cursor:none;}
+.ham span{display:block;width:22px;height:2px;background:var(--cyan);transition:.3s;}
+
+/* ═══════════════════════════════════════════
+   HERO
+═══════════════════════════════════════════ */
+#hero{
+  min-height:100vh;
+  display:grid;grid-template-columns:1fr 1fr;
+  padding-top:90px;position:relative;z-index:1;
+  align-items:center;
+}
+.hero-left{
+  padding:4rem 3rem 4rem 4rem;
+  display:flex;flex-direction:column;gap:0;
+}
+.hero-tag{
+  font-family:var(--font-mono);font-size:.65rem;
+  letter-spacing:4px;text-transform:uppercase;
+  color:var(--cyan);margin-bottom:1.5rem;
+  opacity:0;animation:fadeUp .7s .2s forwards;
+}
+.hero-tag::before{content:'[ ';} .hero-tag::after{content:' ]';}
+
+.hero-title{
+  font-family:var(--font-display);
+  font-size:clamp(2.8rem,5.5vw,5.5rem);
+  font-weight:900;line-height:.95;
+  letter-spacing:-1px;
+  opacity:0;animation:fadeUp .7s .4s forwards;
+}
+.hero-title .glitch{
+  display:block;color:var(--cyan);
+  position:relative;
+}
+.hero-title .glitch::before,.hero-title .glitch::after{
+  content:attr(data-text);
+  position:absolute;top:0;left:0;
+  width:100%;height:100%;
+}
+.hero-title .glitch::before{
+  color:#ff00ea;clip-path:polygon(0 30%,100% 30%,100% 50%,0 50%);
+  animation:glitch1 4s infinite;
+}
+.hero-title .glitch::after{
+  color:var(--cyan);clip-path:polygon(0 60%,100% 60%,100% 75%,0 75%);
+  animation:glitch2 4s infinite;
+}
+@keyframes glitch1{
+  0%,95%{transform:translate(0);}
+  96%{transform:translate(-3px,1px);}
+  97%{transform:translate(3px,-1px);}
+  98%{transform:translate(-2px,2px);}
+  99%,100%{transform:translate(0);}
+}
+@keyframes glitch2{
+  0%,95%{transform:translate(0);}
+  96%{transform:translate(3px,-2px);}
+  97%{transform:translate(-3px,1px);}
+  98%{transform:translate(2px,-1px);}
+  99%,100%{transform:translate(0);}
+}
+.hero-title .stroke{
+  display:block;
+  -webkit-text-stroke:1px var(--white);
+  color:transparent;
+}
+.hero-type-wrap{
+  margin-top:1.2rem;
+  font-family:var(--font-display);
+  font-size:clamp(1rem,2vw,1.4rem);
+  font-weight:400;color:var(--muted);
+  letter-spacing:2px;
+  opacity:0;animation:fadeUp .7s .6s forwards;
+}
+.hero-type-wrap .typed{color:var(--orange);}
+.blink{animation:blinkAnim .9s step-end infinite;}
+@keyframes blinkAnim{0%,100%{opacity:1;}50%{opacity:0;}}
+
+.hero-sub{
+  margin-top:1.5rem;
+  font-size:1.1rem;line-height:1.9;
+  color:var(--muted);max-width:480px;
+  font-weight:400;letter-spacing:.2px;
+  opacity:0;animation:fadeUp .7s .8s forwards;
+}
+
+.hero-actions{
+  margin-top:2.5rem;display:flex;gap:1rem;flex-wrap:wrap;
+  opacity:0;animation:fadeUp .7s 1s forwards;
+}
+.btn-prime{
+  font-family:var(--font-mono);font-size:.7rem;
+  letter-spacing:2px;text-transform:uppercase;
+  background:var(--cyan);color:var(--bg);
+  padding:.9rem 2.2rem;text-decoration:none;
+  border:none;cursor:none;font-weight:700;
+  clip-path:polygon(10px 0%,100% 0%,calc(100% - 10px) 100%,0% 100%);
+  transition:all .3s;box-shadow:var(--glow-cyan);
+}
+.btn-prime:hover{background:var(--orange);box-shadow:var(--glow-orange);}
+.btn-ghost{
+  font-family:var(--font-mono);font-size:.7rem;
+  letter-spacing:2px;text-transform:uppercase;
+  border:1px solid var(--border-hot);color:var(--cyan);
+  padding:.9rem 2.2rem;text-decoration:none;cursor:none;
+  clip-path:polygon(10px 0%,100% 0%,calc(100% - 10px) 100%,0% 100%);
+  transition:all .3s;
+}
+.btn-ghost:hover{background:var(--cyan-dim);}
+
+.hero-stats{
+  margin-top:2.5rem;display:flex;gap:2.5rem;
+  opacity:0;animation:fadeUp .7s 1.2s forwards;
+}
+.h-stat{border-left:2px solid var(--cyan);padding-left:1rem;}
+.h-stat .n{
+  font-family:var(--font-display);font-size:1.8rem;
+  font-weight:700;color:var(--cyan);line-height:1;
+}
+.h-stat p{font-size:.75rem;color:var(--muted);margin-top:.2rem;letter-spacing:1px;}
+
+/* ── ORBIT VISUAL ── */
+.hero-right{
+  display:flex;align-items:center;justify-content:center;
+  position:relative;padding:4rem 2rem;
+  opacity:0;animation:fadeIn 1s 1s forwards;
+}
+@keyframes fadeIn{to{opacity:1;}}
+
+.orbit-wrap{
+  position:relative;
+  width:460px;height:460px;
+}
+
+/* HUD corner decorations */
+.orbit-wrap::before,.orbit-wrap::after{
+  content:'';position:absolute;width:40px;height:40px;
+  border-color:var(--cyan);border-style:solid;
+  opacity:.5;
+}
+.orbit-wrap::before{top:0;left:0;border-width:2px 0 0 2px;}
+.orbit-wrap::after{bottom:0;right:0;border-width:0 2px 2px 0;}
+
+/* Orbit rings */
+.ring{
+  position:absolute;top:50%;left:50%;
+  border-radius:50%;border:1px solid;
+  transform:translate(-50%,-50%);
+}
+.ring1{width:180px;height:180px;border-color:rgba(0,245,255,.15);animation:spinRing 20s linear infinite;}
+.ring2{width:280px;height:280px;border-color:rgba(0,245,255,.1);animation:spinRing 30s linear infinite reverse;}
+.ring3{width:380px;height:380px;border-color:rgba(0,245,255,.07);animation:spinRing 40s linear infinite;}
+.ring-dashed{
+  position:absolute;top:50%;left:50%;
+  width:330px;height:330px;
+  border-radius:50%;
+  border:1px dashed rgba(255,109,0,.2);
+  transform:translate(-50%,-50%);
+  animation:spinRing 25s linear infinite reverse;
+}
+@keyframes spinRing{from{transform:translate(-50%,-50%) rotate(0)}to{transform:translate(-50%,-50%) rotate(360deg)}}
+
+/* Central orb */
+.center-orb{
+  position:absolute;top:50%;left:50%;
+  transform:translate(-50%,-50%);
+  width:120px;height:120px;
+  border-radius:50%;
+  background:radial-gradient(circle,rgba(0,245,255,.25) 0%,rgba(2,4,8,1) 75%);
+  border:2px solid var(--cyan);
+  box-shadow:var(--glow-cyan),inset 0 0 30px rgba(0,245,255,.15);
+  display:flex;align-items:center;justify-content:center;
+  animation:orbPulse 3s ease-in-out infinite;
+  z-index:5;
+}
+@keyframes orbPulse{
+  0%,100%{box-shadow:0 0 20px rgba(0,245,255,.6),0 0 60px rgba(0,245,255,.2),inset 0 0 30px rgba(0,245,255,.15);}
+  50%{box-shadow:0 0 40px rgba(0,245,255,.9),0 0 100px rgba(0,245,255,.4),inset 0 0 50px rgba(0,245,255,.3);}
+}
+.orb-text{
+  font-family:var(--font-display);font-size:.75rem;
+  font-weight:700;color:var(--cyan);
+  text-align:center;line-height:1.3;letter-spacing:1px;
+}
+.orb-text small{display:block;font-size:.45rem;color:var(--muted);letter-spacing:2px;margin-top:2px;}
+
+/* Orbit icons */
+.orbit-icon{
+  position:absolute;
+  top:50%;left:50%;
+  width:44px;height:44px;
+  border-radius:50%;
+  border:1px solid var(--border);
+  background:rgba(2,4,8,.9);
+  display:flex;align-items:center;justify-content:center;
+  transition:all .3s;
+  cursor:none;
+  z-index:4;
+}
+.orbit-icon img{width:26px;height:26px;object-fit:contain;}
+.orbit-icon:hover{
+  border-color:var(--cyan);
+  box-shadow:var(--glow-cyan);
+  background:rgba(0,245,255,.1);
+}
+
+/* HUD data points */
+.hud-point{
+  position:absolute;
+  font-family:var(--font-mono);font-size:.55rem;
+  letter-spacing:2px;color:var(--cyan);opacity:.6;
+}
+.hud-point::before{content:'◈ ';}
+.hud-tl{top:12%;left:5%;}
+.hud-tr{top:12%;right:5%;text-align:right;}
+.hud-bl{bottom:12%;left:5%;}
+.hud-br{bottom:12%;right:5%;text-align:right;}
+
+/* ── TICKER ── */
+.ticker-wrap{
+  position:absolute;bottom:0;left:0;right:0;
+  border-top:1px solid var(--border);
+  padding:.8rem 0;overflow:hidden;
+  background:rgba(0,245,255,.02);
+}
+.ticker{display:flex;gap:0;animation:tickerScroll 22s linear infinite;}
+.ticker-inner{
+  display:flex;gap:3rem;white-space:nowrap;flex-shrink:0;
+  padding-right:3rem;
+}
+.ticker span{
+  font-family:var(--font-mono);font-size:.62rem;
+  letter-spacing:3px;text-transform:uppercase;
+  color:rgba(232,244,248,.3);
+}
+.ticker .dot{color:var(--orange);}
+@keyframes tickerScroll{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+
+/* ═══════════════════════════════════════════
+   SECTION BASE
+═══════════════════════════════════════════ */
+section{position:relative;z-index:1;}
+.s-label{
+  font-family:var(--font-mono);font-size:.62rem;
+  letter-spacing:4px;text-transform:uppercase;
+  color:var(--cyan);margin-bottom:.8rem;
+}
+.s-label::before{content:'// ';}
+.s-title{
+  font-family:var(--font-heading);
+  font-size:clamp(2rem,4.5vw,4rem);
+  font-weight:800;line-height:.95;
+  color:var(--white);margin-bottom:3rem;
+  letter-spacing:-1px;
+}
+.s-title .acc{color:var(--cyan);}
+.s-title .strk{-webkit-text-stroke:1px var(--white);color:transparent;}
+
+/* ═══════════════════════════════════════════
+   SERVICES
+═══════════════════════════════════════════ */
+#services{padding:8rem 4rem;}
+.services-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:1px;
+  background:var(--border);
+  border:1px solid var(--border);
+}
+.svc-card{
+  background:var(--bg);
+  position:relative;overflow:hidden;
+  transition:background .3s;
+  cursor:none;
+  display:flex;flex-direction:column;
+}
+.svc-card::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,var(--cyan-dim),transparent 60%);
+  opacity:0;transition:opacity .4s;
+  z-index:1;pointer-events:none;
+}
+.svc-card:hover::before{opacity:1;}
+.svc-card::after{
+  content:'';
+  position:absolute;bottom:0;left:0;right:0;
+  height:2px;
+  background:linear-gradient(90deg,var(--cyan),var(--orange));
+  transform:scaleX(0);transform-origin:left;
+  transition:transform .4s;
+  z-index:2;
+}
+.svc-card:hover::after{transform:scaleX(1);}
+.svc-card .corner{
+  position:absolute;top:1rem;right:1rem;
+  width:16px;height:16px;
+  border-top:1px solid var(--cyan);
+  border-right:1px solid var(--cyan);
+  opacity:.4;transition:opacity .3s;
+  z-index:3;
+}
+.svc-card:hover .corner{opacity:1;}
+
+/* Photo */
+.svc-photo{
+  width:100%;height:180px;
+  position:relative;overflow:hidden;
+  flex-shrink:0;
+}
+.svc-photo img{
+  width:100%;height:100%;
+  object-fit:cover;
+  filter:saturate(.4) brightness(.55);
+  transition:filter .5s,transform .5s;
+}
+.svc-card:hover .svc-photo img{
+  filter:saturate(.7) brightness(.65);
+  transform:scale(1.04);
+}
+.svc-photo-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(to bottom,transparent 40%,var(--bg) 100%);
+}
+
+/* Body of card */
+.svc-body{
+  padding:1.8rem 2rem 2rem;
+  position:relative;z-index:1;
+  flex:1;display:flex;flex-direction:column;
+}
+.svc-num{
+  font-family:var(--font-mono);font-size:.62rem;
+  letter-spacing:3px;text-transform:uppercase;
+  color:var(--orange);margin-bottom:.6rem;
+}
+.svc-icon{font-size:1.6rem;margin-bottom:.8rem;display:block;}
+.svc-name{
+  font-family:var(--font-heading);font-size:1.25rem;
+  font-weight:700;letter-spacing:-.3px;
+  color:var(--white);margin-bottom:.7rem;
+}
+.svc-desc{
+  font-size:.97rem;line-height:1.75;
+  color:rgba(232,244,248,.6);font-weight:400;
+  flex:1;
+}
+.svc-tags{
+  margin-top:1.2rem;display:flex;flex-wrap:wrap;gap:.4rem;
+}
+.svc-tags span{
+  font-family:var(--font-mono);font-size:.56rem;
+  letter-spacing:1px;text-transform:uppercase;
+  border:1px solid var(--border);
+  padding:.25rem .6rem;
+  color:rgba(0,245,255,.5);
+  transition:all .3s;
+}
+.svc-card:hover .svc-tags span{border-color:rgba(0,245,255,.4);color:var(--cyan);}
+
+/* ═══════════════════════════════════════════
+   WHY US
+═══════════════════════════════════════════ */
+#why{
+  padding:8rem 4rem;
+  border-top:1px solid var(--border);
+  display:grid;grid-template-columns:1fr 1fr;gap:6rem;
+  align-items:center;
+}
+.why-left{}
+.why-desc{
+  font-size:1.05rem;line-height:1.9;
+  color:rgba(232,244,248,.6);margin-top:1.5rem;
+  font-weight:400;
+}
+.why-right{display:flex;flex-direction:column;gap:2rem;}
+.why-stat{
+  position:relative;
+  padding:1.5rem 2rem;
+  border:1px solid var(--border);
+  clip-path:polygon(12px 0%,100% 0%,calc(100% - 12px) 100%,0% 100%);
+  transition:border-color .3s,background .3s;
+}
+.why-stat:hover{border-color:var(--cyan);background:var(--cyan-dim);}
+.why-stat .big-num{
+  font-family:var(--font-display);font-size:3.5rem;
+  font-weight:900;color:var(--cyan);line-height:1;
+  text-shadow:0 0 30px rgba(0,245,255,.5);
+}
+.why-stat .big-num span{color:var(--orange);}
+.why-stat p{font-size:.85rem;color:var(--muted);margin-top:.3rem;letter-spacing:.5px;}
+.why-stat .scan-bar{
+  position:absolute;bottom:0;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,var(--cyan),var(--orange),transparent);
+  transform:scaleX(0);transform-origin:left;
+  transition:transform .5s;
+}
+.why-stat:hover .scan-bar{transform:scaleX(1);}
+
+/* ═══════════════════════════════════════════
+   WORK
+═══════════════════════════════════════════ */
+#work{padding:8rem 4rem;border-top:1px solid var(--border);}
+.work-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:2px;background:var(--border);
+  margin-top:3rem;
+}
+.work-item{
+  position:relative;overflow:hidden;
+  background:var(--bg2);
+  aspect-ratio:16/9;cursor:none;
+}
+.work-item:first-child{grid-column:span 2;aspect-ratio:21/7;}
+.work-photo{
+  position:absolute;inset:0;
+  width:100%;height:100%;
+  object-fit:cover;
+  filter:saturate(.3) brightness(.45);
+  transition:filter .6s ease,transform .6s ease;
+}
+.work-item:hover .work-photo{
+  filter:saturate(.6) brightness(.55);
+  transform:scale(1.04);
+}
+.work-color-bar{
+  position:absolute;top:0;left:0;right:0;height:2px;
+  transition:height .4s;
+}
+.work-item:hover .work-color-bar{height:3px;}
+.c1{background:linear-gradient(90deg,var(--cyan),var(--orange));}
+.c2{background:linear-gradient(90deg,var(--orange),var(--cyan));}
+.c3{background:linear-gradient(90deg,var(--cyan),#ff00ea);}
+.c4{background:linear-gradient(90deg,#ff00ea,var(--orange));}
+
+.work-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(to top,rgba(2,4,8,.97) 0%,rgba(2,4,8,.2) 70%,transparent 100%);
+  display:flex;flex-direction:column;justify-content:flex-end;
+  padding:2rem;
+  transform:translateY(8px);opacity:0;
+  transition:all .4s;
+  z-index:2;
+}
+.work-item:hover .work-overlay{opacity:1;transform:translateY(0);}
+.work-cat{
+  font-family:var(--font-mono);font-size:.58rem;
+  letter-spacing:3px;text-transform:uppercase;
+  color:var(--orange);margin-bottom:.4rem;
+}
+.work-name{
+  font-family:var(--font-heading);font-size:1.9rem;
+  font-weight:800;color:var(--white);letter-spacing:-.5px;
+}
+.work-arrow{
+  position:absolute;top:1.5rem;right:1.5rem;
+  width:36px;height:36px;
+  border:1px solid var(--border);
+  display:flex;align-items:center;justify-content:center;
+  color:var(--cyan);font-size:.9rem;
+  opacity:0;transform:translate(5px,-5px);
+  transition:all .4s;z-index:3;
+}
+.work-item:hover .work-arrow{opacity:1;transform:translate(0,0);}
+
+/* Grid line HUD effect on hover */
+.work-item::before{
+  content:'';position:absolute;inset:0;
+  background:
+    linear-gradient(rgba(0,245,255,.03) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(0,245,255,.03) 1px,transparent 1px);
+  background-size:40px 40px;
+  opacity:0;transition:opacity .4s;z-index:1;
+}
+.work-item:hover::before{opacity:1;}
+
+/* ═══════════════════════════════════════════
+   PROCESS
+═══════════════════════════════════════════ */
+#process{padding:8rem 4rem;border-top:1px solid var(--border);}
+.process-grid{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  gap:0;border:1px solid var(--border);
+  margin-top:3rem;
+}
+.proc-step{
+  padding:2.5rem 1.8rem;
+  border-right:1px solid var(--border);
+  position:relative;overflow:hidden;
+  transition:background .3s;
+}
+.proc-step:last-child{border-right:none;}
+.proc-step:hover{background:var(--cyan-dim);}
+.proc-step::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,transparent,var(--cyan),transparent);
+  transform:scaleX(0);transform-origin:center;
+  transition:transform .5s;
+}
+.proc-step:hover::before{transform:scaleX(1);}
+.proc-num{
+  font-family:var(--font-display);font-size:4rem;
+  font-weight:900;color:rgba(0,245,255,.1);
+  line-height:1;
+}
+.proc-step:hover .proc-num{color:rgba(0,245,255,.25);}
+.proc-title{
+  font-family:var(--font-heading);font-size:1.1rem;
+  font-weight:700;letter-spacing:-.2px;
+  color:var(--white);margin:1rem 0 .6rem;
+}
+.proc-desc{
+  font-size:.97rem;line-height:1.8;
+  color:rgba(232,244,248,.55);font-weight:400;
+}
+.proc-icon{
+  position:absolute;bottom:1.5rem;right:1.5rem;
+  font-size:1.4rem;opacity:.2;
+  transition:opacity .3s;
+}
+.proc-step:hover .proc-icon{opacity:.5;}
+
+/* ═══════════════════════════════════════════
+   CONTACT
+═══════════════════════════════════════════ */
+#contact{
+  padding:8rem 4rem;border-top:1px solid var(--border);
+  display:grid;grid-template-columns:1fr 1fr;gap:6rem;
+}
+.contact-left{}
+.contact-big{
+  font-family:var(--font-heading);
+  font-size:clamp(2.5rem,5vw,5rem);
+  font-weight:800;line-height:.95;
+  color:var(--white);margin-top:1rem;
+  letter-spacing:-1px;
+}
+.contact-big span{color:var(--cyan);}
+.contact-details{margin-top:3rem;display:flex;flex-direction:column;gap:1.5rem;}
+.c-detail{
+  display:flex;flex-direction:column;gap:.3rem;
+  padding:.8rem 1.2rem;
+  border:1px solid var(--border);
+  clip-path:polygon(8px 0%,100% 0%,calc(100% - 8px) 100%,0% 100%);
+  transition:border-color .3s;
+}
+.c-detail:hover{border-color:var(--cyan);}
+.c-label{
+  font-family:var(--font-mono);font-size:.55rem;
+  letter-spacing:3px;text-transform:uppercase;
+  color:var(--orange);
+}
+.c-detail a,.c-detail span{
+  font-size:1rem;color:var(--white);
+  text-decoration:none;transition:color .2s;
+}
+.c-detail a:hover{color:var(--cyan);}
+
+.contact-right{}
+.contact-form{display:flex;flex-direction:column;gap:1.2rem;}
+.f-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+.f-field{display:flex;flex-direction:column;gap:.4rem;}
+.f-field label{
+  font-family:var(--font-mono);font-size:.58rem;
+  letter-spacing:2px;text-transform:uppercase;
+  color:rgba(0,245,255,.5);
+}
+.f-field input,.f-field textarea,.f-field select{
+  background:rgba(0,245,255,.03);
+  border:1px solid var(--border);
+  color:var(--white);
+  font-family:var(--font-body);font-size:.95rem;
+  padding:.85rem 1rem;
+  outline:none;resize:none;
+  transition:border-color .3s,background .3s;
+  clip-path:polygon(6px 0%,100% 0%,calc(100% - 6px) 100%,0% 100%);
+}
+.f-field input:focus,.f-field textarea:focus,.f-field select:focus{
+  border-color:var(--cyan);
+  background:rgba(0,245,255,.07);
+  box-shadow:0 0 15px rgba(0,245,255,.1);
+}
+.f-field select option{background:var(--bg2);}
+.f-field input::placeholder,.f-field textarea::placeholder{color:var(--muted);}
+.submit-btn{
+  font-family:var(--font-mono);font-size:.7rem;
+  letter-spacing:2px;text-transform:uppercase;
+  background:var(--cyan);color:var(--bg);
+  border:none;padding:1rem 2.5rem;
+  cursor:none;font-weight:700;
+  clip-path:polygon(10px 0%,100% 0%,calc(100% - 10px) 100%,0% 100%);
+  transition:all .3s;box-shadow:var(--glow-cyan);
+  align-self:flex-start;
+}
+.submit-btn:hover{background:var(--orange);box-shadow:var(--glow-orange);}
+.submit-btn.sent{background:#00ff88;color:var(--bg);}
+
+/* ═══════════════════════════════════════════
+   FOOTER
+═══════════════════════════════════════════ */
+footer{
+  border-top:1px solid var(--border);
+  padding:2rem 4rem;z-index:1;position:relative;
+  display:flex;align-items:center;justify-content:space-between;
+}
+.f-logo{
+  font-family:var(--font-display);font-size:1rem;
+  font-weight:700;letter-spacing:2px;
+}
+.f-logo span{color:var(--cyan);}
+.f-copy{
+  font-family:var(--font-mono);font-size:.58rem;
+  letter-spacing:2px;text-transform:uppercase;
+  color:rgba(232,244,248,.25);
+}
+.f-links{display:flex;gap:2rem;}
+.f-links a{
+  font-family:var(--font-mono);font-size:.58rem;
+  letter-spacing:2px;text-transform:uppercase;
+  color:var(--muted);text-decoration:none;
+  transition:color .2s;
+}
+.f-links a:hover{color:var(--cyan);}
+
+/* ═══════════════════════════════════════════
+   SCROLL REVEAL
+═══════════════════════════════════════════ */
+.reveal{
+  opacity:0;transform:translateY(36px);
+  transition:opacity .8s ease,transform .8s ease;
+}
+.reveal.visible{opacity:1;transform:translateY(0);}
+.reveal-left{
+  opacity:0;transform:translateX(-36px);
+  transition:opacity .8s ease,transform .8s ease;
+}
+.reveal-left.visible{opacity:1;transform:translateX(0);}
+.reveal-right{
+  opacity:0;transform:translateX(36px);
+  transition:opacity .8s ease,transform .8s ease;
+}
+.reveal-right.visible{opacity:1;transform:translateX(0);}
+
+/* ═══════════════════════════════════════════
+   KEYFRAMES
+═══════════════════════════════════════════ */
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(28px);}
+  to{opacity:1;transform:translateY(0);}
+}
+
+/* ═══════════════════════════════════════════
+   TRADING SECTION
+═══════════════════════════════════════════ */
+#trading{
+  padding:8rem 4rem;
+  border-top:1px solid var(--border);
+  position:relative;z-index:1;
+}
+.trading-intro{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:4rem;align-items:end;margin-bottom:4rem;
+}
+.trading-desc{
+  font-size:1.05rem;line-height:1.9;
+  color:rgba(232,244,248,.6);font-weight:400;
+  margin-top:1rem;
+}
+.trading-tag-list{
+  display:flex;flex-wrap:wrap;gap:.6rem;
+  align-self:flex-end;
+  padding-bottom:.3rem;
+}
+.trading-tag-list span{
+  font-family:var(--font-mono);font-size:.6rem;
+  letter-spacing:2px;text-transform:uppercase;
+  border:1px solid var(--border);
+  padding:.4rem .9rem;color:rgba(0,245,255,.5);
+  transition:all .3s;
+}
+.trading-tag-list span:hover{border-color:var(--orange);color:var(--orange);}
+
+/* Big hero image */
+.trading-hero-img{
+  position:relative;width:100%;height:420px;
+  overflow:hidden;margin-bottom:2px;
+}
+.trading-hero-img img{
+  width:100%;height:100%;
+  object-fit:cover;
+  filter:saturate(.35) brightness(.5);
+  transition:filter .6s,transform .6s;
+}
+.trading-hero-img:hover img{filter:saturate(.65) brightness(.6);transform:scale(1.02);}
+.trading-hero-img .t-bar{
+  position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,var(--orange),var(--cyan));
+}
+.trading-hero-img .t-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(to top,rgba(2,4,8,.9) 0%,transparent 60%);
+  display:flex;align-items:flex-end;padding:2.5rem;
+}
+.trading-hero-img .t-label{
+  font-family:var(--font-heading);font-size:2.2rem;
+  font-weight:800;color:var(--white);letter-spacing:-.5px;
+}
+.trading-hero-img .t-sublabel{
+  font-family:var(--font-mono);font-size:.62rem;
+  letter-spacing:3px;text-transform:uppercase;
+  color:var(--orange);display:block;margin-bottom:.4rem;
+}
+
+/* 3-column grid */
+.trading-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:2px;
+}
+.t-card{
+  position:relative;overflow:hidden;
+  aspect-ratio:4/3;cursor:none;
+  background:var(--bg2);
+}
+.t-card img{
+  width:100%;height:100%;
+  object-fit:cover;
+  filter:saturate(.3) brightness(.45);
+  transition:filter .5s,transform .5s;
+}
+.t-card:hover img{filter:saturate(.6) brightness(.6);transform:scale(1.05);}
+.t-card .t-card-bar{
+  position:absolute;top:0;left:0;right:0;height:2px;
+  transform:scaleX(0);transform-origin:left;
+  transition:transform .4s;
+}
+.t-card:hover .t-card-bar{transform:scaleX(1);}
+.t-card:nth-child(1) .t-card-bar{background:linear-gradient(90deg,var(--orange),var(--cyan));}
+.t-card:nth-child(2) .t-card-bar{background:linear-gradient(90deg,var(--cyan),var(--orange));}
+.t-card:nth-child(3) .t-card-bar{background:linear-gradient(90deg,var(--orange),#ff00ea);}
+.t-card-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(to top,rgba(2,4,8,.95) 0%,transparent 65%);
+  display:flex;flex-direction:column;justify-content:flex-end;
+  padding:1.5rem;
+  opacity:0;transform:translateY(6px);
+  transition:all .4s;
+}
+.t-card:hover .t-card-overlay{opacity:1;transform:translateY(0);}
+.t-card-cat{
+  font-family:var(--font-mono);font-size:.55rem;
+  letter-spacing:3px;text-transform:uppercase;
+  color:var(--orange);margin-bottom:.3rem;
+}
+.t-card-name{
+  font-family:var(--font-heading);font-size:1.2rem;
+  font-weight:700;color:var(--white);
+}
+
+/* Live ticker bar */
+.trading-ticker{
+  margin-top:3rem;
+  border:1px solid var(--border);
+  padding:1rem 0;
+  overflow:hidden;
+  position:relative;
+  background:rgba(0,245,255,.02);
+}
+.trading-ticker::before,.trading-ticker::after{
+  content:'';
+  position:absolute;top:0;bottom:0;width:80px;z-index:2;
+}
+.trading-ticker::before{left:0;background:linear-gradient(90deg,var(--bg),transparent);}
+.trading-ticker::after{right:0;background:linear-gradient(-90deg,var(--bg),transparent);}
+.ticker-track{
+  display:flex;gap:3rem;
+  animation:tickerScroll 28s linear infinite;
+  white-space:nowrap;
+}
+.ticker-track .t-item{
+  display:flex;align-items:center;gap:.6rem;
+  font-family:var(--font-mono);font-size:.7rem;
+  letter-spacing:1px;
+}
+.ticker-track .t-sym{color:var(--cyan);font-weight:700;}
+.ticker-track .t-val{color:rgba(232,244,248,.7);}
+.ticker-track .t-up{color:#00ff88;}
+.ticker-track .t-down{color:#ff4444;}
+
+
+/* ═══════════════════════════════════════════
+   MOBILE OPTIMIZATION
+═══════════════════════════════════════════ */
+@media(max-width:1024px){
+  nav{padding:1rem 1.5rem;}
+  .nav-links,.nav-btn{display:none;}
+  .ham{display:flex;}
+  .mob-menu{
+    display:none;position:fixed;
+    top:65px;left:0;right:0;
+    background:rgba(2,4,8,.98);
+    border-bottom:1px solid var(--border);
+    padding:2rem 1.5rem;flex-direction:column;gap:1.8rem;
+    z-index:490;
+  }
+  .mob-menu.open{display:flex;}
+  .mob-menu a{
+    font-family:var(--font-mono);font-size:.85rem;
+    letter-spacing:2px;text-transform:uppercase;
+    color:var(--muted);text-decoration:none;
+    padding-bottom:1rem;border-bottom:1px solid var(--border);
+  }
+  .mob-menu a:last-child{border-bottom:none;}
+
+  /* HERO */
+  #hero{grid-template-columns:1fr;padding-top:70px;min-height:auto;}
+  .hero-right{display:none;}
+  .hero-left{padding:2.5rem 1.5rem 5rem;}
+  .hero-title{font-size:clamp(2.5rem,10vw,4rem);}
+  .hero-type-wrap{font-size:1rem;}
+  .hero-sub{font-size:1rem;max-width:100%;}
+  .hero-actions{flex-direction:column;gap:.8rem;}
+  .btn-prime,.btn-ghost{text-align:center;padding:.85rem 1.5rem;font-size:.68rem;}
+  .hero-stats{gap:1.5rem;flex-wrap:wrap;}
+  .h-stat .n{font-size:1.5rem;}
+  .h-stat p{font-size:.7rem;}
+
+  /* SERVICES */
+  #services{padding:4rem 1.5rem;}
+  .services-grid{grid-template-columns:1fr;gap:1px;}
+  .svc-photo{height:160px;}
+
+  /* WHY */
+  #why{grid-template-columns:1fr;padding:4rem 1.5rem;gap:2.5rem;}
+  .why-stat .big-num{font-size:2.8rem;}
+
+  /* WORK */
+  #work{padding:4rem 1.5rem;}
+  .work-grid{grid-template-columns:1fr;}
+  .work-item:first-child{grid-column:span 1;aspect-ratio:16/9;}
+  .work-name{font-size:1.4rem;}
+  /* always show overlay on mobile */
+  .work-overlay{opacity:1;transform:none;}
+  .work-arrow{opacity:1;transform:translate(0,0);}
+
+  /* PROCESS */
+  #process{padding:4rem 1.5rem;}
+  .process-grid{grid-template-columns:1fr 1fr;}
+  .proc-step:nth-child(2){border-right:none;}
+  .proc-step:nth-child(3){border-right:1px solid var(--border);}
+  .proc-step{padding:1.8rem 1.2rem;}
+  .proc-num{font-size:3rem;}
+
+  /* TRADING */
+  #trading{padding:4rem 1.5rem;}
+  .trading-intro{grid-template-columns:1fr;gap:1.5rem;}
+  .trading-hero-img{height:260px;}
+  .trading-grid{grid-template-columns:1fr;}
+  .t-card{aspect-ratio:16/9;}
+  .t-card-overlay{opacity:1;transform:none;}
+
+  /* CONTACT */
+  #contact{grid-template-columns:1fr;padding:4rem 1.5rem;gap:2.5rem;}
+  .f-row{grid-template-columns:1fr;}
+  .contact-big{font-size:clamp(2rem,8vw,3.5rem);}
+  .submit-btn{width:100%;text-align:center;}
+
+  /* FOOTER */
+  footer{flex-direction:column;gap:1.2rem;text-align:center;padding:2rem 1.5rem;}
+  .f-links{justify-content:center;flex-wrap:wrap;gap:1.5rem;}
+}
+
+@media(max-width:600px){
+  .s-title{font-size:clamp(1.8rem,8vw,2.5rem);margin-bottom:2rem;}
+  .hero-title{font-size:clamp(2.2rem,11vw,3rem);}
+  .hero-tag{font-size:.58rem;}
+  .hero-stats{gap:1rem;}
+  .h-stat{border-left:2px solid var(--cyan);padding-left:.8rem;}
+  .h-stat .n{font-size:1.4rem;}
+
+  /* Services */
+  #services{padding:3rem 1rem;}
+  .svc-body{padding:1.2rem 1.2rem 1.5rem;}
+  .svc-name{font-size:1.1rem;}
+  .svc-desc{font-size:.9rem;}
+
+  /* Process */
+  .process-grid{grid-template-columns:1fr;}
+  .proc-step{border-right:none !important;border-bottom:1px solid var(--border);}
+  .proc-step:last-child{border-bottom:none;}
+
+  /* Why */
+  .why-stat .big-num{font-size:2.4rem;}
+  .why-stat{padding:1.2rem 1.5rem;}
+
+  /* Trading */
+  #trading{padding:3rem 1rem;}
+  .trading-hero-img{height:200px;}
+  .trading-hero-img .t-label{font-size:1.5rem;}
+  .t-card-name{font-size:1rem;}
+
+  /* Contact */
+  #contact{padding:3rem 1rem;}
+  .c-detail a,.c-detail span{font-size:.9rem;}
+  .f-field input,.f-field textarea,.f-field select{font-size:.95rem;padding:.75rem .9rem;}
+  .submit-btn{font-size:.65rem;padding:.9rem 1.5rem;}
+
+  /* Nav */
+  .nav-logo{font-size:.95rem;}
+}
+</style>
+</head>
+<body>
+
+<div id="cur"></div>
+<div id="cur-ring"></div>
+<canvas id="bg-canvas"></canvas>
+
+<!-- MOBILE MENU -->
+<div class="mob-menu" id="mob-menu">
+  <a href="#services" onclick="closeMob()">Services</a>
+  <a href="#work" onclick="closeMob()">Work</a>
+  <a href="#trading" onclick="closeMob()">Trading</a>
+  <a href="#process" onclick="closeMob()">Process</a>
+  <a href="#contact" onclick="closeMob()">Contact</a>
+</div>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#hero"><span class="tci">theCreators</span>India</a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#work">Work</a></li>
+    <li><a href="#trading">Trading</a></li>
+    <li><a href="#process">Process</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#contact" class="nav-btn">Start a Project</a>
+  <div class="ham" id="ham" onclick="toggleMob()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-left">
+    <p class="hero-tag">Creative Agency — India</p>
+    <h1 class="hero-title">
+      <span class="glitch" data-text="theCreators">theCreators</span>
+      <span class="stroke">INDIA</span>
+    </h1>
+    <div class="hero-type-wrap">
+      We Build &nbsp;<span class="typed" id="typed-text">Websites</span><span class="blink">_</span>
+    </div>
+    <p class="hero-sub">Full-spectrum creative agency — web development, PR, marketing, design, video &amp; growth. Everything you need to dominate your market, under one roof.</p>
+    <div class="hero-actions">
+      <a href="#contact" class="btn-prime">Start a Project</a>
+      <a href="#work" class="btn-ghost">See Our Work</a>
+    </div>
+    <div class="hero-stats">
+      <div class="h-stat"><div class="n" data-count="50">0</div><p>Projects Delivered</p></div>
+      <div class="h-stat"><div class="n" data-count="6">0</div><p>Service Lines</p></div>
+      <div class="h-stat"><div class="n" data-count="100">0</div><p>% In-House</p></div>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="orbit-wrap">
+      <!-- Rings -->
+      <div class="ring ring1"></div>
+      <div class="ring ring2"></div>
+      <div class="ring ring3"></div>
+      <div class="ring-dashed"></div>
+
+      <!-- HUD labels -->
+      <div class="hud-point hud-tl">SYS.ONLINE</div>
+      <div class="hud-point hud-tr">VER 2.0</div>
+      <div class="hud-point hud-bl">TCI.IND</div>
+      <div class="hud-point hud-br">ACTIVE</div>
+
+      <!-- Central orb -->
+      <div class="center-orb">
+        <div class="orb-text">tCI<small>CREATIVE</small></div>
+      </div>
+
+      <!-- Orbit icons -->
+      <div class="orbit-icon" id="oi-html"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" alt="HTML"/></div>
+      <div class="orbit-icon" id="oi-css"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" alt="CSS"/></div>
+      <div class="orbit-icon" id="oi-js"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" alt="JS"/></div>
+      <div class="orbit-icon" id="oi-react"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" alt="React"/></div>
+      <div class="orbit-icon" id="oi-node"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg" alt="Node"/></div>
+      <div class="orbit-icon" id="oi-python"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" alt="Python"/></div>
+      <div class="orbit-icon" id="oi-git"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg" alt="Git"/></div>
+    </div>
+
+    <!-- Ticker -->
+    <div class="ticker-wrap" style="position:absolute;bottom:0;left:0;right:0;">
+      <div class="ticker">
+        <div class="ticker-inner">
+          <span>Web Dev</span><span class="dot"> ✦ </span>
+          <span>PR</span><span class="dot"> ✦ </span>
+          <span>Marketing</span><span class="dot"> ✦ </span>
+          <span>Design</span><span class="dot"> ✦ </span>
+          <span>Video</span><span class="dot"> ✦ </span>
+          <span>SEO</span><span class="dot"> ✦ </span>
+          <span>Branding</span><span class="dot"> ✦ </span>
+          <span>Web Dev</span><span class="dot"> ✦ </span>
+          <span>PR</span><span class="dot"> ✦ </span>
+          <span>Marketing</span><span class="dot"> ✦ </span>
+          <span>Design</span><span class="dot"> ✦ </span>
+          <span>Video</span><span class="dot"> ✦ </span>
+          <span>SEO</span><span class="dot"> ✦ </span>
+          <span>Branding</span><span class="dot"> ✦ </span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="s-label reveal">What We Do</div>
+  <h2 class="s-title reveal">OUR <span class="acc">SERVICES</span></h2>
+  <div class="services-grid reveal">
+
+    <div class="svc-card">
+      <div class="corner"></div>
+      <div class="svc-photo">
+        <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=600&q=80&auto=format" alt="Web Development" loading="lazy"/>
+        <div class="svc-photo-overlay"></div>
+      </div>
+      <div class="svc-body">
+        <div class="svc-num">// 01</div>
+        <span class="svc-icon">⚡</span>
+        <div class="svc-name">Web Development</div>
+        <p class="svc-desc">Blazing-fast, scalable digital products. From landing pages to full-stack applications — we build things that perform and look incredible.</p>
+        <div class="svc-tags"><span>React</span><span>Next.js</span><span>Node.js</span><span>TypeScript</span></div>
+      </div>
+    </div>
+
+    <div class="svc-card">
+      <div class="corner"></div>
+      <div class="svc-photo">
+        <img src="https://images.unsplash.com/photo-1557804506-669a67965ba0?w=600&q=80&auto=format" alt="PR and Media" loading="lazy"/>
+        <div class="svc-photo-overlay"></div>
+      </div>
+      <div class="svc-body">
+        <div class="svc-num">// 02</div>
+        <span class="svc-icon">📡</span>
+        <div class="svc-name">PR &amp; Media</div>
+        <p class="svc-desc">Press releases, media outreach, campaign strategy. We get your brand in front of the right eyes and make stories that actually spread.</p>
+        <div class="svc-tags"><span>Media</span><span>Press</span><span>Strategy</span><span>Outreach</span></div>
+      </div>
+    </div>
+
+    <div class="svc-card">
+      <div class="corner"></div>
+      <div class="svc-photo">
+        <img src="https://images.unsplash.com/photo-1561070791-2526d30994b5?w=600&q=80&auto=format" alt="Creative Design" loading="lazy"/>
+        <div class="svc-photo-overlay"></div>
+      </div>
+      <div class="svc-body">
+        <div class="svc-num">// 03</div>
+        <span class="svc-icon">🎨</span>
+        <div class="svc-name">Creative Design</div>
+        <p class="svc-desc">Bold brand identities, scroll-stopping visuals, and UI/UX that converts. Design that isn't just pretty — it works hard.</p>
+        <div class="svc-tags"><span>Branding</span><span>UI/UX</span><span>Motion</span><span>Print</span></div>
+      </div>
+    </div>
+
+    <div class="svc-card">
+      <div class="corner"></div>
+      <div class="svc-photo">
+        <img src="https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?w=600&q=80&auto=format" alt="Social Media" loading="lazy"/>
+        <div class="svc-photo-overlay"></div>
+      </div>
+      <div class="svc-body">
+        <div class="svc-num">// 04</div>
+        <span class="svc-icon">📲</span>
+        <div class="svc-name">Social Media</div>
+        <p class="svc-desc">Content calendars, community management, viral-ready creatives. We grow your digital presence with intent and measurable results.</p>
+        <div class="svc-tags"><span>Instagram</span><span>LinkedIn</span><span>Content</span><span>Analytics</span></div>
+      </div>
+    </div>
+
+    <div class="svc-card">
+      <div class="corner"></div>
+      <div class="svc-photo">
+        <img src="https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?w=600&q=80&auto=format" alt="Video and Motion" loading="lazy"/>
+        <div class="svc-photo-overlay"></div>
+      </div>
+      <div class="svc-body">
+        <div class="svc-num">// 05</div>
+        <span class="svc-icon">🎬</span>
+        <div class="svc-name">Video &amp; Motion</div>
+        <p class="svc-desc">From Reels to full brand films — video editing, motion graphics, and cinematic storytelling that keeps people watching.</p>
+        <div class="svc-tags"><span>Edit</span><span>Motion</span><span>Reels</span><span>3D</span></div>
+      </div>
+    </div>
+
+    <div class="svc-card">
+      <div class="corner"></div>
+      <div class="svc-photo">
+        <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=600&q=80&auto=format" alt="Growth and SEO" loading="lazy"/>
+        <div class="svc-photo-overlay"></div>
+      </div>
+      <div class="svc-body">
+        <div class="svc-num">// 06</div>
+        <span class="svc-icon">🚀</span>
+        <div class="svc-name">Growth &amp; SEO</div>
+        <p class="svc-desc">Traffic that converts. SEO, paid campaigns, and funnel optimization — we make your growth compounding and measurable.</p>
+        <div class="svc-tags"><span>SEO</span><span>PPC</span><span>Analytics</span><span>Funnels</span></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- WHY US -->
+<section id="why">
+  <div class="why-left">
+    <div class="s-label reveal-left">Why theCreatorsIndia</div>
+    <h2 class="s-title reveal-left">ONE TEAM.<br><span class="strk">EVERYTHING.</span></h2>
+    <p class="why-desc reveal-left">Most agencies specialise. We dominate everything — under one roof, in one voice. No handoffs, no miscommunication. Just a focused team of creators who care about results as much as you do.<br><br>Based in India, built for the world. We move fast without ever compromising quality.</p>
+  </div>
+  <div class="why-right">
+    <div class="why-stat reveal-right">
+      <div class="big-num" data-count="50">0<span>+</span></div>
+      <p>Projects delivered across web, brand &amp; marketing</p>
+      <div class="scan-bar"></div>
+    </div>
+    <div class="why-stat reveal-right" style="transition-delay:.15s">
+      <div class="big-num" data-count="100">0<span>%</span></div>
+      <p>In-house team — no outsourcing, ever</p>
+      <div class="scan-bar"></div>
+    </div>
+    <div class="why-stat reveal-right" style="transition-delay:.3s">
+      <div class="big-num" data-count="6">0<span>×</span></div>
+      <p>Service lines under one creative roof</p>
+      <div class="scan-bar"></div>
+    </div>
+  </div>
+</section>
+
+<!-- WORK -->
+<section id="work">
+  <div class="s-label reveal">Selected Work</div>
+  <h2 class="s-title reveal">WHAT WE'VE <span class="acc">BUILT</span></h2>
+  <div class="work-grid reveal">
+    <div class="work-item">
+      <div class="work-color-bar c1"></div>
+      <img class="work-photo" src="https://images.unsplash.com/photo-1593720213428-28a5b9e94613?w=1400&q=80&auto=format" alt="VibeCode Editor" loading="lazy"/>
+      <div class="work-arrow">↗</div>
+      <div class="work-overlay">
+        <div class="work-cat">Web Development</div>
+        <div class="work-name">VibeCode Editor</div>
+      </div>
+    </div>
+    <div class="work-item">
+      <div class="work-color-bar c2"></div>
+      <img class="work-photo" src="https://images.unsplash.com/photo-1563013544-824ae1b704d3?w=900&q=80&auto=format" alt="E-Commerce" loading="lazy"/>
+      <div class="work-arrow">↗</div>
+      <div class="work-overlay">
+        <div class="work-cat">Full-Stack Platform</div>
+        <div class="work-name">E-Commerce Suite</div>
+      </div>
+    </div>
+    <div class="work-item">
+      <div class="work-color-bar c3"></div>
+      <img class="work-photo" src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=900&q=80&auto=format" alt="Social Dashboard" loading="lazy"/>
+      <div class="work-arrow">↗</div>
+      <div class="work-overlay">
+        <div class="work-cat">Design &amp; Analytics</div>
+        <div class="work-name">Social Dashboard</div>
+      </div>
+    </div>
+    <div class="work-item">
+      <div class="work-color-bar c4"></div>
+      <img class="work-photo" src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=900&q=80&auto=format" alt="Brand Identity" loading="lazy"/>
+      <div class="work-arrow">↗</div>
+      <div class="work-overlay">
+        <div class="work-cat">Branding &amp; PR</div>
+        <div class="work-name">Identity System</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process">
+  <div class="s-label reveal">How We Work</div>
+  <h2 class="s-title reveal">THE <span class="strk">PROCESS</span></h2>
+  <div class="process-grid reveal">
+    <div class="proc-step">
+      <div class="proc-num">01</div>
+      <div class="proc-title">DISCOVERY</div>
+      <p class="proc-desc">We map your goals, audience, and competition. Strategy always comes before execution — no guesswork.</p>
+      <div class="proc-icon">🔍</div>
+    </div>
+    <div class="proc-step">
+      <div class="proc-num">02</div>
+      <div class="proc-title">CONCEPT</div>
+      <p class="proc-desc">Creative direction, wireframes, and campaign blueprints. Full alignment before a single pixel or word is produced.</p>
+      <div class="proc-icon">💡</div>
+    </div>
+    <div class="proc-step">
+      <div class="proc-num">03</div>
+      <div class="proc-title">BUILD</div>
+      <p class="proc-desc">We ship fast, without cutting corners. Development, design, and content — all in sync, in parallel.</p>
+      <div class="proc-icon">⚙️</div>
+    </div>
+    <div class="proc-step">
+      <div class="proc-num">04</div>
+      <div class="proc-title">LAUNCH &amp; GROW</div>
+      <p class="proc-desc">We don't disappear post-launch. Ongoing optimization, reporting, and growth support — always on.</p>
+      <div class="proc-icon">🚀</div>
+    </div>
+  </div>
+</section>
+
+<!-- TRADING -->
+<section id="trading">
+  <div class="s-label reveal">New Vertical</div>
+  <h2 class="s-title reveal">TRADING &amp; <span class="acc">MARKETS</span></h2>
+
+  <div class="trading-intro">
+    <div>
+      <p class="trading-desc reveal-left">We're expanding into financial markets — helping traders, analysts, and fintech brands build their digital presence, trading tools, and market-facing content. From trading dashboards to market analysis content and financial PR, we bring the same creative edge to the world of markets.</p>
+    </div>
+    <div class="trading-tag-list reveal-right">
+      <span>Algo Trading</span>
+      <span>Fintech Branding</span>
+      <span>Market Dashboards</span>
+      <span>Trading Bots</span>
+      <span>Financial PR</span>
+      <span>Chart Design</span>
+      <span>Crypto</span>
+      <span>Forex</span>
+    </div>
+  </div>
+
+  <!-- Big hero image -->
+  <div class="trading-hero-img reveal">
+    <div class="t-bar"></div>
+    <img src="https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=1400&q=80&auto=format" alt="Trading screens" loading="lazy"/>
+    <div class="t-overlay">
+      <div>
+        <span class="t-sublabel">// Featured Vertical</span>
+        <div class="t-label">Where Data Meets Design</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3 cards -->
+  <div class="trading-grid reveal">
+    <div class="t-card">
+      <img src="https://images.unsplash.com/photo-1642790106117-e829e14a795f?w=700&q=80&auto=format" alt="Stock charts" loading="lazy"/>
+      <div class="t-card-bar"></div>
+      <div class="t-card-overlay">
+        <div class="t-card-cat">// Dashboard Design</div>
+        <div class="t-card-name">Trading Interfaces</div>
+      </div>
+    </div>
+    <div class="t-card">
+      <img src="https://images.unsplash.com/photo-1518186285589-2f7649de83e0?w=700&q=80&auto=format" alt="Crypto coins" loading="lazy"/>
+      <div class="t-card-bar"></div>
+      <div class="t-card-overlay">
+        <div class="t-card-cat">// Crypto &amp; Web3</div>
+        <div class="t-card-name">Blockchain Branding</div>
+      </div>
+    </div>
+    <div class="t-card">
+      <img src="https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?w=700&q=80&auto=format" alt="Financial analysis" loading="lazy"/>
+      <div class="t-card-bar"></div>
+      <div class="t-card-overlay">
+        <div class="t-card-cat">// Market Content</div>
+        <div class="t-card-name">Financial PR &amp; Media</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Live-style ticker -->
+  <div class="trading-ticker reveal">
+    <div class="ticker-track">
+      <span class="t-item"><span class="t-sym">BTC/USD</span><span class="t-val">$67,420</span><span class="t-up">▲ +2.4%</span></span>
+      <span class="t-item"><span class="t-sym">ETH/USD</span><span class="t-val">$3,512</span><span class="t-up">▲ +1.8%</span></span>
+      <span class="t-item"><span class="t-sym">NIFTY 50</span><span class="t-val">22,450</span><span class="t-up">▲ +0.6%</span></span>
+      <span class="t-item"><span class="t-sym">SENSEX</span><span class="t-val">74,120</span><span class="t-down">▼ −0.3%</span></span>
+      <span class="t-item"><span class="t-sym">AAPL</span><span class="t-val">$189.50</span><span class="t-up">▲ +1.1%</span></span>
+      <span class="t-item"><span class="t-sym">TSLA</span><span class="t-val">$248.00</span><span class="t-down">▼ −0.9%</span></span>
+      <span class="t-item"><span class="t-sym">GOLD</span><span class="t-val">$2,320</span><span class="t-up">▲ +0.5%</span></span>
+      <span class="t-item"><span class="t-sym">USD/INR</span><span class="t-val">₹83.42</span><span class="t-down">▼ −0.1%</span></span>
+      <!-- duplicate for seamless loop -->
+      <span class="t-item"><span class="t-sym">BTC/USD</span><span class="t-val">$67,420</span><span class="t-up">▲ +2.4%</span></span>
+      <span class="t-item"><span class="t-sym">ETH/USD</span><span class="t-val">$3,512</span><span class="t-up">▲ +1.8%</span></span>
+      <span class="t-item"><span class="t-sym">NIFTY 50</span><span class="t-val">22,450</span><span class="t-up">▲ +0.6%</span></span>
+      <span class="t-item"><span class="t-sym">SENSEX</span><span class="t-val">74,120</span><span class="t-down">▼ −0.3%</span></span>
+      <span class="t-item"><span class="t-sym">AAPL</span><span class="t-val">$189.50</span><span class="t-up">▲ +1.1%</span></span>
+      <span class="t-item"><span class="t-sym">TSLA</span><span class="t-val">$248.00</span><span class="t-down">▼ −0.9%</span></span>
+      <span class="t-item"><span class="t-sym">GOLD</span><span class="t-val">$2,320</span><span class="t-up">▲ +0.5%</span></span>
+      <span class="t-item"><span class="t-sym">USD/INR</span><span class="t-val">₹83.42</span><span class="t-down">▼ −0.1%</span></span>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-left">
+    <div class="s-label reveal-left">Get In Touch</div>
+    <div class="contact-big reveal-left">
+      LET'S <span>BUILD</span><br>SOMETHING<br>GREAT
+    </div>
+    <div class="contact-details reveal-left">
+      <div class="c-detail">
+        <span class="c-label">Email</span>
+        <a href="mailto:nishantatiitjodhpur@gmail.com">nishantatiitjodhpur@gmail.com</a>
+      </div>
+      <div class="c-detail">
+        <span class="c-label">Phone / WhatsApp</span>
+        <a href="tel:+917983598940">+91 79835 98940</a>
+      </div>
+      <div class="c-detail">
+        <span class="c-label">Location</span>
+        <span>India — Working Globally</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="contact-right reveal-right">
+    <form class="contact-form" id="contact-form">
+      <div class="f-row">
+        <div class="f-field">
+          <label>Your Name</label>
+          <input type="text" name="user_name" placeholder="John Doe" required/>
+        </div>
+        <div class="f-field">
+          <label>Email Address</label>
+          <input type="email" name="user_email" placeholder="john@company.com" required/>
+        </div>
+      </div>
+      <div class="f-field">
+        <label>Service Needed</label>
+        <select name="service">
+          <option value="">— Select a service —</option>
+          <option>Web Development</option>
+          <option>PR &amp; Media</option>
+          <option>Creative Design</option>
+          <option>Social Media Management</option>
+          <option>Video &amp; Motion</option>
+          <option>Growth &amp; SEO</option>
+          <option>Full Package — Everything</option>
+        </select>
+      </div>
+      <div class="f-field">
+        <label>Tell Us About Your Project</label>
+        <textarea name="message" rows="5" placeholder="What are you building? Timeline? Budget?" required></textarea>
+      </div>
+      <button type="submit" class="submit-btn" id="submit-btn">Transmit Message →</button>
+    </form>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="f-logo">the<span>Creators</span>India</div>
+  <div class="f-copy">© 2025 theCreatorsIndia · All rights reserved</div>
+  <div class="f-links">
+    <a href="#services">Services</a>
+    <a href="#work">Work</a>
+    <a href="#trading">Trading</a>
+    <a href="#contact">Contact</a>
+  </div>
+</footer>
+
+<!-- EmailJS -->
+<script src="https://cdn.emailjs.com/dist/email.min.js"></script>
+<script>
+(function(){ emailjs.init("sm08AnEPv9i2Vfjzu"); })();
+</script>
+
+<script>
+/* ═══════════════════════════════
+   CANVAS PARTICLE GRID
+═══════════════════════════════ */
+(function(){
+  const canvas = document.getElementById('bg-canvas');
+  const ctx = canvas.getContext('2d');
+  let W, H, pts = [], RAF;
+  const NUM = 80, CONN = 130, SPEED = 0.25;
+
+  function resize(){ W = canvas.width = innerWidth; H = canvas.height = innerHeight; }
+  resize(); window.addEventListener('resize', resize);
+
+  for(let i=0;i<NUM;i++){
+    pts.push({
+      x: Math.random()*W, y: Math.random()*H,
+      vx:(Math.random()-.5)*SPEED, vy:(Math.random()-.5)*SPEED,
+      r: Math.random()*1.5+.5
+    });
+  }
+
+  let mx=W/2, my=H/2;
+  window.addEventListener('mousemove', e=>{ mx=e.clientX; my=e.clientY; });
+
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    /* grid */
+    ctx.strokeStyle='rgba(0,245,255,0.025)';
+    ctx.lineWidth=1;
+    for(let x=0;x<W;x+=80){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke();}
+    for(let y=0;y<H;y+=80){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke();}
+
+    /* dots & connections */
+    pts.forEach(p=>{
+      p.x+=p.vx; p.y+=p.vy;
+      if(p.x<0||p.x>W) p.vx*=-1;
+      if(p.y<0||p.y>H) p.vy*=-1;
+
+      /* mouse attract */
+      const dx=mx-p.x, dy=my-p.y, d=Math.sqrt(dx*dx+dy*dy);
+      if(d<180){ p.vx+=dx/d*.015; p.vy+=dy/d*.015; }
+      const spd=Math.sqrt(p.vx*p.vx+p.vy*p.vy);
+      if(spd>SPEED*2){ p.vx/=spd; p.vy/=spd; p.vx*=SPEED*2; p.vy*=SPEED*2; }
+
+      ctx.beginPath();
+      ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+      ctx.fillStyle='rgba(0,245,255,0.5)';
+      ctx.fill();
+    });
+
+    for(let i=0;i<pts.length;i++){
+      for(let j=i+1;j<pts.length;j++){
+        const dx=pts[i].x-pts[j].x, dy=pts[i].y-pts[j].y;
+        const dist=Math.sqrt(dx*dx+dy*dy);
+        if(dist<CONN){
+          const alpha=(1-dist/CONN)*.2;
+          ctx.beginPath();
+          ctx.moveTo(pts[i].x,pts[i].y);
+          ctx.lineTo(pts[j].x,pts[j].y);
+          ctx.strokeStyle=`rgba(0,245,255,${alpha})`;
+          ctx.lineWidth=.5;
+          ctx.stroke();
+        }
+      }
+    }
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
+
+/* ═══════════════════════════════
+   CUSTOM CURSOR
+═══════════════════════════════ */
+const cur = document.getElementById('cur');
+const ring = document.getElementById('cur-ring');
+let mx2=0,my2=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{
+  mx2=e.clientX; my2=e.clientY;
+  cur.style.transform=`translate(${mx2-5}px,${my2-5}px)`;
+});
+(function animRing(){
+  rx+=(mx2-rx)*.1; ry+=(my2-ry)*.1;
+  ring.style.transform=`translate(${rx-16}px,${ry-16}px)`;
+  requestAnimationFrame(animRing);
+})();
+document.querySelectorAll('a,button,.svc-card,.work-item,.why-stat,.proc-step').forEach(el=>{
+  el.addEventListener('mouseenter',()=>ring.classList.add('hov'));
+  el.addEventListener('mouseleave',()=>ring.classList.remove('hov'));
+});
+
+/* ═══════════════════════════════
+   ORBIT ANIMATIONS
+═══════════════════════════════ */
+(function(){
+  const icons=[
+    {id:'oi-html', r:100, dur:12, dir:1, start:0},
+    {id:'oi-css',  r:130, dur:16, dir:-1,start:60},
+    {id:'oi-js',   r:100, dur:14, dir:1, start:120},
+    {id:'oi-react',r:160, dur:20, dir:1, start:45},
+    {id:'oi-node', r:130, dur:18, dir:-1,start:200},
+    {id:'oi-python',r:185,dur:24, dir:1, start:270},
+    {id:'oi-git',  r:160, dur:22, dir:-1,start:300},
+  ];
+  const centerX=230, centerY=230;
+  icons.forEach(cfg=>{
+    const el=document.getElementById(cfg.id);
+    if(!el) return;
+    let angle=cfg.start*(Math.PI/180);
+    let paused=false;
+    el.addEventListener('mouseenter',()=>paused=true);
+    el.addEventListener('mouseleave',()=>paused=false);
+    (function animate(){
+      if(!paused) angle+=(0.001*60/cfg.dur)*cfg.dir;
+      const x=centerX+cfg.r*Math.cos(angle)-22;
+      const y=centerY+cfg.r*Math.sin(angle)-22;
+      el.style.left=x+'px';
+      el.style.top=y+'px';
+      el.style.position='absolute';
+      requestAnimationFrame(animate);
+    })();
+  });
+})();
+
+/* ═══════════════════════════════
+   TYPING EFFECT
+═══════════════════════════════ */
+(function(){
+  const el=document.getElementById('typed-text');
+  const phrases=['Websites','Brands','Campaigns','Stories','Products','Experiences','Everything'];
+  let pi=0,ci=0,del=false,speed=150;
+  function type(){
+    const ph=phrases[pi];
+    if(del){ el.textContent=ph.substring(0,ci-1); ci--; speed=80; }
+    else { el.textContent=ph.substring(0,ci+1); ci++; speed=150; }
+    if(!del&&ci===ph.length){ del=true; speed=2200; }
+    else if(del&&ci===0){ del=false; pi=(pi+1)%phrases.length; speed=400; }
+    setTimeout(type,speed);
+  }
+  type();
+})();
+
+/* ═══════════════════════════════
+   COUNTER ANIMATION
+═══════════════════════════════ */
+function animateCounters(container){
+  container.querySelectorAll('[data-count]').forEach(el=>{
+    const target=parseInt(el.dataset.count);
+    const suffix=el.innerHTML.match(/[^0-9].*$/)?.[0]||'';
+    let cur=0, step=Math.max(1,Math.floor(target/60));
+    const t=setInterval(()=>{
+      cur=Math.min(cur+step,target);
+      el.innerHTML=cur+suffix;
+      if(cur>=target) clearInterval(t);
+    },20);
+  });
+}
+
+/* ═══════════════════════════════
+   SCROLL REVEAL
+═══════════════════════════════ */
+const revEls=document.querySelectorAll('.reveal,.reveal-left,.reveal-right');
+const revObs=new IntersectionObserver((entries)=>{
+  entries.forEach((e,i)=>{
+    if(e.isIntersecting){
+      setTimeout(()=>e.target.classList.add('visible'),i*80);
+      // counters
+      animateCounters(e.target);
+      revObs.unobserve(e.target);
+    }
+  });
+},{threshold:.1});
+revEls.forEach(el=>revObs.observe(el));
+
+/* Also trigger hero stats */
+setTimeout(()=>{
+  document.querySelectorAll('.h-stat .n[data-count]').forEach(el=>{
+    const target=parseInt(el.dataset.count);
+    let cur=0,step=Math.max(1,Math.floor(target/50));
+    const t=setInterval(()=>{
+      cur=Math.min(cur+step,target);
+      el.textContent=cur;
+      if(cur>=target) clearInterval(t);
+    },25);
+  });
+},1400);
+
+/* ═══════════════════════════════
+   NAV ACTIVE ON SCROLL
+═══════════════════════════════ */
+const navAs=document.querySelectorAll('.nav-links a');
+window.addEventListener('scroll',()=>{
+  let curr='';
+  ['services','why','work','process','contact'].forEach(id=>{
+    const s=document.getElementById(id);
+    if(s&&window.scrollY>=s.offsetTop-200) curr=id;
+  });
+  navAs.forEach(a=>{
+    const isActive=a.getAttribute('href')==='#'+curr;
+    a.style.color=isActive?'var(--cyan)':'';
+    a.style.opacity=isActive?'1':'';
+  });
+});
+
+/* ═══════════════════════════════
+   MOBILE MENU
+═══════════════════════════════ */
+function toggleMob(){
+  document.getElementById('mob-menu').classList.toggle('open');
+}
+function closeMob(){
+  document.getElementById('mob-menu').classList.remove('open');
+}
+
+/* ═══════════════════════════════
+   CONTACT FORM (EmailJS)
+═══════════════════════════════ */
+document.getElementById('contact-form').addEventListener('submit',function(e){
+  e.preventDefault();
+  const btn=document.getElementById('submit-btn');
+  btn.textContent='Transmitting...';
+  btn.disabled=true;
+
+  emailjs.sendForm('service_jtnlzjh','template_1g0ebr8',this)
+    .then(()=>{
+      btn.textContent='✦ Message Sent!';
+      btn.classList.add('sent');
+      this.reset();
+      setTimeout(()=>{
+        btn.textContent='Transmit Message →';
+        btn.classList.remove('sent');
+        btn.disabled=false;
+      },4000);
+    },(err)=>{
+      btn.textContent='Error — Try Again';
+      btn.disabled=false;
+      console.error(err);
+    });
+});
+</script>
+</body>
+</html>
